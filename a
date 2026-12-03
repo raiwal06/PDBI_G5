@@ -46,3 +46,23 @@ admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $
 
 bash EDITH_2H/iniciar.sh compilar
 
+7%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[ 60%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[ 62%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[ 65%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[ 68%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[ 71%] Building C object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/quants.c.o
+[ 74%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o
+[ 77%] Linking CXX static library libggml-cpu.a
+[ 77%] Built target ggml-cpu
+[ 82%] Building CXX object motor/ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[ 82%] Building CXX object motor/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[ 85%] Linking CXX static library libggml.a
+[ 85%] Built target ggml
+[ 88%] Building CXX object motor/src/CMakeFiles/whisper.dir/aneforge/whisper-aneforge.cpp.o
+[ 91%] Building CXX object motor/src/CMakeFiles/whisper.dir/whisper.cpp.o
+[ 94%] Linking CXX static library libwhisper.a
+[ 94%] Built target whisper
+[ 97%] Building CXX object CMakeFiles/edith_worker.dir/worker.cpp.o
+[100%] Linking CXX executable edith_worker
+[100%] Built target edith_worker
