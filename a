@@ -10,3 +10,6 @@ Saving to: ‘/tmp/EDITH_2H.zip’
 /tmp/EDITH_2H.zip   100%[===================>]  12.00K  --.-KB/s    in 0.001s  
 
 2026-12-03 18:39:41 (10.9 MB/s) - ‘/tmp/EDITH_2H.zip’ saved [12289/12289]
+
+
+unzip -t /tmp/EDITH_2H.zip
