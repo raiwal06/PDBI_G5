@@ -43,3 +43,6 @@ Archive:  /tmp/EDITH_2H.zip
   inflating: EDITH_2H/worker.cpp     
 admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $ 
 
+
+bash EDITH_2H/iniciar.sh compilar
+
