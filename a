@@ -31,3 +31,15 @@ cd ~/Documents/"proyecto PB1"/PDBI_G5/voz-local
 
 unzip -n /tmp/EDITH_2H.zip
 
+
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $ unzip -n /tmp/EDITH_2H.zip
+Archive:  /tmp/EDITH_2H.zip
+  inflating: EDITH_2H/CMakeLists.txt  
+  inflating: EDITH_2H/LEEME.md       
+  inflating: EDITH_2H/comparar.py    
+  inflating: EDITH_2H/edith.py       
+  inflating: EDITH_2H/iniciar.sh     
+  inflating: EDITH_2H/pruebas.py     
+  inflating: EDITH_2H/worker.cpp     
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $ 
+
