@@ -13,3 +13,16 @@ Saving to: ‘/tmp/EDITH_2H.zip’
 
 
 unzip -t /tmp/EDITH_2H.zip
+
+
+unzip -t /tmp/EDITH_2H.zip
+Archive:  /tmp/EDITH_2H.zip
+    testing: EDITH_2H/CMakeLists.txt   OK
+    testing: EDITH_2H/LEEME.md        OK
+    testing: EDITH_2H/comparar.py     OK
+    testing: EDITH_2H/edith.py        OK
+    testing: EDITH_2H/iniciar.sh      OK
+    testing: EDITH_2H/pruebas.py      OK
+    testing: EDITH_2H/worker.cpp      OK
+No errors detected in compressed data of /tmp/EDITH_2H.zip.
+
