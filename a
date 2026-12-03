@@ -1,1 +1,12 @@
 wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
+admin@Admin:~ $ wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
+--2026-12-03 18:39:41--  https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 2606:50c0:8002::154, 2606:50c0:8003::154, 2606:50c0:8001::154, ...
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|2606:50c0:8002::154|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 12289 (12K) [application/zip]
+Saving to: ‘/tmp/EDITH_2H.zip’
+
+/tmp/EDITH_2H.zip   100%[===================>]  12.00K  --.-KB/s    in 0.001s  
+
+2026-12-03 18:39:41 (10.9 MB/s) - ‘/tmp/EDITH_2H.zip’ saved [12289/12289]
