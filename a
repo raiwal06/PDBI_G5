@@ -7,499 +7,158 @@ python scripts/record_and_recognize.py
 
 
 
+Este es el resumen de todos los cambios que hicimos en tu Raspberry Pi 4B desde que comenzamos a descargar los proyectos de GitHub, hasta el 3 de diciembre de 2026.
 
+El objetivo es tener funcionando Whisper (voz a texto) y LSP (lenguaje de señas a voz) en la misma Raspberry Pi de 8 GB.
+1. Resumen general del progreso
+Componente	Estado
+Descarga de EDITH_2H desde GitHub	Completado
+Compilación del nuevo Whisper	Completado
+Inicio de Whisper optimizado	Confirmado
+Medición de mejora de Whisper	Pendiente
+Descarga de lsp_project	Completado
+Instalación de Python 3.12	Completado
+Instalación de librerías LSP	Completado
+Detección de cámara Logitech	Completado
+Ejecución del reconocimiento LSP	Pendiente
 
+2. Primera parte: Whisper optimizado
+Anteriormente utilizábamos Whisper Tiny mediante whisper-cli, iniciando un proceso nuevo en cada grabación.
 
+Descargamos desde GitHub:
 
+EDITH_2H.zip
 
+Lo descomprimimos dentro de nuestro proyecto:
+~/Documents/proyecto PB1/PDBI_G5/voz-local/EDITH_2H/
 
 
+Después ejecutamos:
+bash EDITH_2H/iniciar.sh compilar
 
 
-python - <<'PY'
-import cv2
+La Raspberry compiló correctamente el ejecutable:
+[100%] Built target edith_worker
 
-cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
 
-print("Camara abierta:", cap.isOpened())
+Finalmente iniciamos el nuevo motor:
+bash EDITH_2H/iniciar.sh
 
-if cap.isOpened():
-    ok, frame = cap.read()
-    print("Imagen capturada:", ok)
-    if ok:
-        print("Resolucion:", frame.shape[1], "x", frame.shape[0])
 
-cap.release()
-PY
+Confirmaste que apareció el mensaje de inicio esperado.
 
-
-
-
-
-
-
-
-
-
-
-
-python - <<'PY'
-from pathlib import Path
-import shutil
-
-p = Path("scripts/record_and_recognize.py")
-backup = Path("scripts/record_and_recognize.py.bak")
-
-if not backup.exists():
-    shutil.copy2(p, backup)
-
-s = p.read_text()
-
-root = 'os.path.dirname(os.path.dirname(os.path.abspath(__file__)))'
-
-s = s.replace(
-    '"/home/marco/lsp_project/models_frase2"',
-    f'os.path.join({root}, "models_frase2")'
-)
-s = s.replace(
-    '"/home/marco/lsp_project/models"',
-    f'os.path.join({root}, "models")'
-)
-s = s.replace("cv2.VideoCapture(2)", "cv2.VideoCapture(0)")
-
-p.write_text(s)
-print("Rutas y camara corregidas.")
-PY
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ~/.local/bin/uv pip install \
-  "numpy<2" \
-  "opencv-contrib-python==4.11.0.86" \
-  "mediapipe==0.10.18" \
-  "torch==2.8.0" \
-  "scikit-learn" \
-  "pyttsx3"
-
-python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('OpenCV:', cv2.__version__); print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
-Using Python 3.12.16 environment at: venv
-Resolved 42 packages in 2.58s
-Prepared 42 packages in 53.74s
-Installed 42 packages in 10.30s
- + absl-py==2.5.1
- + attrs==26.1.0
- + cffi==2.1.1
- + cloudpickle==3.1.3
- + contourpy==1.3.3
- + cycler==0.12.1
- + filelock==4.3.2
- + flatbuffers==25.12.19
- + fonttools==4.69.1
- + fsspec==2026.9.0
- + jax==0.7.1
- + jaxlib==0.7.1
- + jinja2==3.1.6
- + joblib==1.6.0
- + kiwisolver==1.5.1
- + markupsafe==3.0.4
- + matplotlib==3.11.2
- + mediapipe==0.10.18
- + ml-dtypes==0.5.4
- + mpmath==1.3.0
- + narwhals==2.30.0
- + networkx==3.7
- + numpy==1.26.4
- + opencv-contrib-python==4.11.0.86
- + opt-einsum==3.4.0
- + packaging==26.4
- + pillow==13.0.0
- + protobuf==4.25.9
- + pycparser==3.12
- + pyparsing==3.3.3
- + python-dateutil==4.0.0
- + pyttsx3==2.99
- + scikit-learn==1.9.1
- + scipy==1.17.1
- + sentencepiece==0.2.3
- + setuptools==84.2.1
- + sounddevice==0.5.6
- + sympy==1.14.0
- + threadpoolctl==3.8.0
- + torch==2.8.0
- + typing-extensions==4.16.0
- + tzdata==2026.6
-Matplotlib is building the font cache; this may take a moment.
-OpenCV: 4.11.0
-PyTorch: 2.8.0+cpu
-MediaPipe: 0.10.18
-Holistic: True
-(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ 
-
-
-
-
-
-
-
-
-
-
-~/.local/bin/uv pip install \
-  "numpy<2" \
-  "opencv-contrib-python==4.11.0.86" \
-  "mediapipe==0.10.18" \
-  "torch==2.8.0" \
-  "scikit-learn" \
-  "pyttsx3"
-
-python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('OpenCV:', cv2.__version__); print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
-
-v4l2-ctl --device=/dev/video0 --list-formats-ext
-
-
-
-
-
-
-
-
-(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ 
-python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'cv2'
-(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ find models models_frase2 -maxdepth 1 -type f -printf '%p %k KB\n'
-v4l2-ctl --list-devices
-models/classes.json 4 KB
-models/lsp_lstm_best.pt 372 KB
-models_frase2/classes.json 4 KB
-models_frase2/lsp_lstm_best.pt 372 KB
-bcm2835-codec-decode (platform:bcm2835-codec):
-	/dev/video10
-	/dev/video11
-	/dev/video12
-	/dev/video18
-	/dev/video31
-
-bcm2835-isp (platform:bcm2835-isp):
-	/dev/video13
-	/dev/video14
-	/dev/video15
-	/dev/video16
-	/dev/video20
-	/dev/video21
-	/dev/video22
-	/dev/video23
-	/dev/media0
-	/dev/media1
-
-rpi-hevc-dec (platform:rpi-hevc-dec):
-	/dev/video19
-	/dev/media2
-
-Logitech Webcam C925e (usb-0000:01:00.0-1.2):
-	/dev/video0
-	/dev/video1
-	/dev/media4
-
-bcm2835-codec (vchiq:bcm2835-codec):
-	/dev/media3
-
-
-
-
-
-
-
-
-
-
-
-sudo apt update
-sudo apt install -y pipx espeak-ng v4l-utils
-
-pipx install uv
-
-~/.local/bin/uv python install 3.12
-
-~/.local/bin/uv venv --python 3.12 venv
-source venv/bin/activate
-
-python --version
-
-python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
-find models models_frase2 -maxdepth 1 -type f -printf '%p %k KB\n'
-v4l2-ctl --list-devices
-
-
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ls /sys/class/video4linux/video*/name
-/sys/class/video4linux/video0/name   /sys/class/video4linux/video18/name
-/sys/class/video4linux/video10/name  /sys/class/video4linux/video19/name
-/sys/class/video4linux/video11/name  /sys/class/video4linux/video1/name
-/sys/class/video4linux/video12/name  /sys/class/video4linux/video20/name
-/sys/class/video4linux/video13/name  /sys/class/video4linux/video21/name
-/sys/class/video4linux/video14/name  /sys/class/video4linux/video22/name
-/sys/class/video4linux/video15/name  /sys/class/video4linux/video23/name
-/sys/class/video4linux/video16/name  /sys/class/video4linux/video31/name
-
-
-ls /sys/class/video4linux/video*/name
-
-
-
-dmin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ cd LSP_descarga
-git sparse-checkout set lsp_project
-remote: Enumerating objects: 281, done.
-remote: Counting objects: 100% (281/281), done.
-remote: Compressing objects: 100% (280/280), done.
-remote: Total 281 (delta 3), reused 277 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (281/281), 6.28 MiB | 2.48 MiB/s, done.
-Resolving deltas: 100% (3/3), done.
-Updating files: 100% (281/281), done.
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga $ cd lsp_project
-
-ls -lah
-
-find . -maxdepth 3 -type f | head -60
-total 732K
-drwxrwxr-x 8 admin admin 4.0K Dec  3 19:43 .
-drwxrwxr-x 4 admin admin 4.0K Dec  3 19:43 ..
--rw-rw-r-- 1 admin admin 696K Dec  3 19:43 demo_landmarks.png
-drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 eval
--rw-rw-r-- 1 admin admin   25 Dec  3 19:43 .gitignore
-drwxrwxr-x 7 admin admin 4.0K Dec  3 19:43 keypoints
-drwxrwxr-x 6 admin admin 4.0K Dec  3 19:43 keypoints_frase2
-drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 models
-drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 models_frase2
-drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 scripts
-./scripts/train_lstm.py
-./scripts/demo_landmarks.py
-./scripts/evaluate_model.py
-./scripts/extract_keypoints_frase2.py
-./scripts/record_and_recognize.py
-./scripts/extract_keypoints.py
-./scripts/train_lstm_frase2.py
-./scripts/live_inference.py
-./demo_landmarks.png
-./models_frase2/classes.json
-./models_frase2/lsp_lstm_best.pt
-./eval/confusion_matrix.png
-./eval/training_curves.png
-./.gitignore
-./keypoints/dolor/004.npy
-./keypoints/dolor/010.npy
-./keypoints/dolor/029.npy
-./keypoints/dolor/050.npy
-./keypoints/dolor/031.npy
-./keypoints/dolor/048.npy
-./keypoints/dolor/030.npy
-./keypoints/dolor/009.npy
-./keypoints/dolor/052.npy
-./keypoints/dolor/017.npy
-./keypoints/dolor/057.npy
-./keypoints/dolor/008.npy
-./keypoints/dolor/014.npy
-./keypoints/dolor/038.npy
-./keypoints/dolor/022.npy
-./keypoints/dolor/044.npy
-./keypoints/dolor/020.npy
-./keypoints/dolor/054.npy
-./keypoints/dolor/015.npy
-./keypoints/dolor/040.npy
-./keypoints/dolor/002.npy
-./keypoints/dolor/047.npy
-./keypoints/dolor/041.npy
-./keypoints/dolor/024.npy
-./keypoints/dolor/032.npy
-./keypoints/dolor/001.npy
-./keypoints/dolor/033.npy
-./keypoints/dolor/013.npy
-./keypoints/dolor/049.npy
-./keypoints/dolor/045.npy
-./keypoints/dolor/011.npy
-./keypoints/dolor/007.npy
-./keypoints/dolor/026.npy
-./keypoints/dolor/012.npy
-./keypoints/dolor/005.npy
-./keypoints/dolor/042.npy
-./keypoints/dolor/037.npy
-./keypoints/dolor/043.npy
-./keypoints/dolor/035.npy
-./keypoints/dolor/025.npy
-./keypoints/dolor/055.npy
-./keypoints/dolor/051.npy
-./keypoints/dolor/028.npy
-./keypoints/dolor/006.npy
-./keypoints/dolor/000.npy
-./keypoints/dolor/034.npy
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ python3 --version
-uname -m
-Python 3.13.5
-aarch64
-
-
-
-
-
-
-
-
-
-
-
-cd lsp_project
-
-ls -lah
-
-find . -maxdepth 3 -type f | head -60
-
-python3 --version
-uname -m
-
-ls /sys/class/video4linux/video*/name
-
-
-cd ~/Documents/"proyecto PB1"/PDBI_G5
-
+¿Qué mejora esta versión?
+- Utiliza 2 hilos de inferencia en lugar de 4.
+- Mantiene Whisper Tiny cargado en RAM.
+- Utiliza un worker C++ propio.
+- Incorpora optimizaciones de procesamiento para grabaciones cortas.
+- Conserva la comunicación con el ESP32 mediante el puerto 8080.
+El tiempo promedio anterior era de 8.18 segundos, pero todavía no hemos medido el nuevo promedio. Por tanto, la mejora de rendimiento aún no está confirmada.
+3. Segunda parte: descarga del modelo LSP
+Descargamos la carpeta lsp_project desde tu repositorio:
+GitHub — PDBI_G5Utilizamos Git con descarga selectiva:
 git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
 
+
+Después:
 cd LSP_descarga
 git sparse-checkout set lsp_project
 
 
-admin@Admin:~ $ cd ~/Documents/"proyecto PB1"/PDBI_G5
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
-Cloning into 'LSP_descarga'...
-remote: Enumerating objects: 29, done.
-remote: Counting objects: 100% (29/29), done.
-remote: Compressing objects: 100% (25/25), done.
-remote: Total 29 (delta 0), reused 21 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (29/29), 10.32 KiB | 211.00 KiB/s, done.
-remote: Enumerating objects: 3, done.
-remote: Counting objects: 100% (3/3), done.
-remote: Compressing objects: 100% (3/3), done.
-remote: Total 3 (delta 0), reused 1 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (3/3), 13.05 KiB | 3.26 MiB/s, done.
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ cd LSP_descarga
-git sparse-checkout set lsp_project
-remote: Enumerating objects: 281, done.
-remote: Counting objects: 100% (281/281), done.
-remote: Compressing objects: 100% (280/280), done.
-remote: Total 281 (delta 3), reused 277 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (281/281), 6.28 MiB | 2.48 MiB/s, done.
-Resolving deltas: 100% (3/3), done.
+La descarga finalizó correctamente con:
 Updating files: 100% (281/281), done.
 
 
+La carpeta quedó instalada en:
+~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project/
+
+
+Y verificamos que existen los dos modelos entrenados:
+Modelo	Archivo	Tamaño aproximado
+LSP 1	models/lsp_lstm_best.pt	372 KB
+LSP 2	models_frase2/lsp_lstm_best.pt	372 KB
+
+También están los archivos classes.json, que contienen las clases reconocidas por cada modelo.
+4. Tercera parte: Python y librerías
+Tu Raspberry utiliza Python 3.13.5 de forma predeterminada.
+
+Para evitar incompatibilidades con MediaPipe, instalamos Python 3.12.16 en un entorno virtual independiente, utilizando uv.
+
+Esto permite tener las dependencias de LSP separadas del sistema Whisper.
+
+Estas son las versiones que confirmaste instaladas:
+Biblioteca	Versión
+Python	3.12.16
+NumPy	1.26.4
+OpenCV	4.11.0
+PyTorch	2.8.0+cpu
+MediaPipe	0.10.18
+scikit-learn	1.9.1
+pyttsx3	2.99
+
+Ejecutamos esta comprobación:
+python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('OpenCV:', cv2.__version__); print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
+
+
+Y obtuvimos:
+OpenCV: 4.11.0
+PyTorch: 2.8.0+cpu
+MediaPipe: 0.10.18
+Holistic: True
+
+
+Esto confirma que las bibliotecas principales pueden importarse correctamente.
+5. Cuarta parte: cámara Logitech
+Ejecutamos:
+v4l2-ctl --list-devices
+
+
+Y la Raspberry detectó:
+Logitech Webcam C925e
+/dev/video0
+/dev/video1
+
+
+La cámara está reconocida por Linux, pero todavía falta confirmar que OpenCV pueda capturar imágenes correctamente.
+
+El índice inicial recomendado es 0.
+6. ¿Cómo quedó la estructura de la Raspberry?
+PDBI_G5
+
+voz-local/
+
+Servidor Whisper original
+EDITH_2H/
+
+Motor optimizado C++ · Whisper Tiny · 2 hilos
+
+
+
+LSP_descarga/
+lsp_project/
+
+venv/ — Python y librerías LSP
+
+models/ — Modelo LSP 1
+
+models_frase2/ — Modelo LSP 2
+
+scripts/ — Reconocimiento y entrenamiento
+
+keypoints/ — Datos de las señas
 
 
 
 
 
 
+7. ¿Qué falta hacer?
+Estamos exactamente en esta etapa:
+1. Verificar que OpenCV capture imágenes de la Logitech C925e mediante /dev/video0.
+2. Corregir las rutas /home/marco/lsp_project/ en el programa de LSP para que funcionen con tu ubicación actual.
+3. Ejecutar record_and_recognize.py y comprobar el reconocimiento de señas.
+4. Medir el consumo de RAM, CPU y FPS del modelo LSP.
+5. Ejecutar simultáneamente Whisper EDITH_2H + LSP para comprobar si la Raspberry puede manejar ambos sin retrasos excesivos.
+Los pasos 1 y 2 fueron los que te indiqué en el mensaje anterior, pero todavía no me has confirmado que los ejecutaste.
 
-
-wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
-admin@Admin:~ $ wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
---2026-12-03 18:39:41--  https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
-Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 2606:50c0:8002::154, 2606:50c0:8003::154, 2606:50c0:8001::154, ...
-Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|2606:50c0:8002::154|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 12289 (12K) [application/zip]
-Saving to: ‘/tmp/EDITH_2H.zip’
-
-/tmp/EDITH_2H.zip   100%[===================>]  12.00K  --.-KB/s    in 0.001s  
-
-2026-12-03 18:39:41 (10.9 MB/s) - ‘/tmp/EDITH_2H.zip’ saved [12289/12289]
-
-
-unzip -t /tmp/EDITH_2H.zip
-
-
-unzip -t /tmp/EDITH_2H.zip
-Archive:  /tmp/EDITH_2H.zip
-    testing: EDITH_2H/CMakeLists.txt   OK
-    testing: EDITH_2H/LEEME.md        OK
-    testing: EDITH_2H/comparar.py     OK
-    testing: EDITH_2H/edith.py        OK
-    testing: EDITH_2H/iniciar.sh      OK
-    testing: EDITH_2H/pruebas.py      OK
-    testing: EDITH_2H/worker.cpp      OK
-No errors detected in compressed data of /tmp/EDITH_2H.zip.
-
-
-cd ~/Documents/"proyecto PB1"/PDBI_G5/voz-local
-
-unzip -n /tmp/EDITH_2H.zip
-
-
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $ unzip -n /tmp/EDITH_2H.zip
-Archive:  /tmp/EDITH_2H.zip
-  inflating: EDITH_2H/CMakeLists.txt  
-  inflating: EDITH_2H/LEEME.md       
-  inflating: EDITH_2H/comparar.py    
-  inflating: EDITH_2H/edith.py       
-  inflating: EDITH_2H/iniciar.sh     
-  inflating: EDITH_2H/pruebas.py     
-  inflating: EDITH_2H/worker.cpp     
-admin@Admin:~/Documents/proyecto PB1/PDBI_G5/voz-local $ 
-
-
-bash EDITH_2H/iniciar.sh compilar
-
-7%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
-[ 60%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
-[ 62%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
-[ 65%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
-[ 68%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
-[ 71%] Building C object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/quants.c.o
-[ 74%] Building CXX object motor/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o
-[ 77%] Linking CXX static library libggml-cpu.a
-[ 77%] Built target ggml-cpu
-[ 82%] Building CXX object motor/ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
-[ 82%] Building CXX object motor/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
-[ 85%] Linking CXX static library libggml.a
-[ 85%] Built target ggml
-[ 88%] Building CXX object motor/src/CMakeFiles/whisper.dir/aneforge/whisper-aneforge.cpp.o
-[ 91%] Building CXX object motor/src/CMakeFiles/whisper.dir/whisper.cpp.o
-[ 94%] Linking CXX static library libwhisper.a
-[ 94%] Built target whisper
-[ 97%] Building CXX object CMakeFiles/edith_worker.dir/worker.cpp.o
-[100%] Linking CXX executable edith_worker
-[100%] Built target edith_worker
-
-
-bash EDITH_2H/iniciar.sh
-
-
-curl http://127.0.0.1:8080/health
+Conclusión: ya tenemos descargados ambos sistemas, Whisper compilado y el entorno de inteligencia artificial de LSP correctamente instalado. Lo que falta principalmente es probar el modelo de señas con la cámara y evaluar el rendimiento de ambos modelos trabajando simultáneamente.
