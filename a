@@ -1,3 +1,12 @@
+~/.local/bin/uv pip install \
+  "numpy<2" \
+  "opencv-contrib-python==4.11.0.86" \
+  "mediapipe==0.10.18" \
+  "torch==2.8.0" \
+  "scikit-learn" \
+  "pyttsx3"
+
+
 (venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ 
 python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
 Traceback (most recent call last):
