@@ -1,3 +1,103 @@
+dmin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ cd LSP_descarga
+git sparse-checkout set lsp_project
+remote: Enumerating objects: 281, done.
+remote: Counting objects: 100% (281/281), done.
+remote: Compressing objects: 100% (280/280), done.
+remote: Total 281 (delta 3), reused 277 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (281/281), 6.28 MiB | 2.48 MiB/s, done.
+Resolving deltas: 100% (3/3), done.
+Updating files: 100% (281/281), done.
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga $ cd lsp_project
+
+ls -lah
+
+find . -maxdepth 3 -type f | head -60
+total 732K
+drwxrwxr-x 8 admin admin 4.0K Dec  3 19:43 .
+drwxrwxr-x 4 admin admin 4.0K Dec  3 19:43 ..
+-rw-rw-r-- 1 admin admin 696K Dec  3 19:43 demo_landmarks.png
+drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 eval
+-rw-rw-r-- 1 admin admin   25 Dec  3 19:43 .gitignore
+drwxrwxr-x 7 admin admin 4.0K Dec  3 19:43 keypoints
+drwxrwxr-x 6 admin admin 4.0K Dec  3 19:43 keypoints_frase2
+drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 models
+drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 models_frase2
+drwxrwxr-x 2 admin admin 4.0K Dec  3 19:43 scripts
+./scripts/train_lstm.py
+./scripts/demo_landmarks.py
+./scripts/evaluate_model.py
+./scripts/extract_keypoints_frase2.py
+./scripts/record_and_recognize.py
+./scripts/extract_keypoints.py
+./scripts/train_lstm_frase2.py
+./scripts/live_inference.py
+./demo_landmarks.png
+./models_frase2/classes.json
+./models_frase2/lsp_lstm_best.pt
+./eval/confusion_matrix.png
+./eval/training_curves.png
+./.gitignore
+./keypoints/dolor/004.npy
+./keypoints/dolor/010.npy
+./keypoints/dolor/029.npy
+./keypoints/dolor/050.npy
+./keypoints/dolor/031.npy
+./keypoints/dolor/048.npy
+./keypoints/dolor/030.npy
+./keypoints/dolor/009.npy
+./keypoints/dolor/052.npy
+./keypoints/dolor/017.npy
+./keypoints/dolor/057.npy
+./keypoints/dolor/008.npy
+./keypoints/dolor/014.npy
+./keypoints/dolor/038.npy
+./keypoints/dolor/022.npy
+./keypoints/dolor/044.npy
+./keypoints/dolor/020.npy
+./keypoints/dolor/054.npy
+./keypoints/dolor/015.npy
+./keypoints/dolor/040.npy
+./keypoints/dolor/002.npy
+./keypoints/dolor/047.npy
+./keypoints/dolor/041.npy
+./keypoints/dolor/024.npy
+./keypoints/dolor/032.npy
+./keypoints/dolor/001.npy
+./keypoints/dolor/033.npy
+./keypoints/dolor/013.npy
+./keypoints/dolor/049.npy
+./keypoints/dolor/045.npy
+./keypoints/dolor/011.npy
+./keypoints/dolor/007.npy
+./keypoints/dolor/026.npy
+./keypoints/dolor/012.npy
+./keypoints/dolor/005.npy
+./keypoints/dolor/042.npy
+./keypoints/dolor/037.npy
+./keypoints/dolor/043.npy
+./keypoints/dolor/035.npy
+./keypoints/dolor/025.npy
+./keypoints/dolor/055.npy
+./keypoints/dolor/051.npy
+./keypoints/dolor/028.npy
+./keypoints/dolor/006.npy
+./keypoints/dolor/000.npy
+./keypoints/dolor/034.npy
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ python3 --version
+uname -m
+Python 3.13.5
+aarch64
+
+
+
+
+
+
+
+
+
+
+
 cd lsp_project
 
 ls -lah
