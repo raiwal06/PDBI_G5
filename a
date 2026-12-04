@@ -1,3 +1,20 @@
+cd ~/Documents/"proyecto PB1"/PDBI_G5/LSP_descarga/lsp_project
+source venv/bin/activate
+python -m py_compile scripts/record_and_recognize.py
+python scripts/record_and_recognize.py
+
+
+
+
+
+
+
+
+
+
+
+
+
 python -m py_compile scripts/record_and_recognize.py
 
 
