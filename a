@@ -10,7 +10,7 @@ source venv/bin/activate
 
 python --version
 
-
+python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
 
 
 
