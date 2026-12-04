@@ -66,3 +66,6 @@ bash EDITH_2H/iniciar.sh compilar
 [ 97%] Building CXX object CMakeFiles/edith_worker.dir/worker.cpp.o
 [100%] Linking CXX executable edith_worker
 [100%] Built target edith_worker
+
+
+bash EDITH_2H/iniciar.sh
