@@ -6,6 +6,28 @@ cd LSP_descarga
 git sparse-checkout set lsp_project
 
 
+admin@Admin:~ $ cd ~/Documents/"proyecto PB1"/PDBI_G5
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
+Cloning into 'LSP_descarga'...
+remote: Enumerating objects: 29, done.
+remote: Counting objects: 100% (29/29), done.
+remote: Compressing objects: 100% (25/25), done.
+remote: Total 29 (delta 0), reused 21 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (29/29), 10.32 KiB | 211.00 KiB/s, done.
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 1 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), 13.05 KiB | 3.26 MiB/s, done.
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5 $ cd LSP_descarga
+git sparse-checkout set lsp_project
+remote: Enumerating objects: 281, done.
+remote: Counting objects: 100% (281/281), done.
+remote: Compressing objects: 100% (280/280), done.
+remote: Total 281 (delta 3), reused 277 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (281/281), 6.28 MiB | 2.48 MiB/s, done.
+Resolving deltas: 100% (3/3), done.
+Updating files: 100% (281/281), done.
 
 
 
