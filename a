@@ -1,3 +1,14 @@
+admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ls /sys/class/video4linux/video*/name
+/sys/class/video4linux/video0/name   /sys/class/video4linux/video18/name
+/sys/class/video4linux/video10/name  /sys/class/video4linux/video19/name
+/sys/class/video4linux/video11/name  /sys/class/video4linux/video1/name
+/sys/class/video4linux/video12/name  /sys/class/video4linux/video20/name
+/sys/class/video4linux/video13/name  /sys/class/video4linux/video21/name
+/sys/class/video4linux/video14/name  /sys/class/video4linux/video22/name
+/sys/class/video4linux/video15/name  /sys/class/video4linux/video23/name
+/sys/class/video4linux/video16/name  /sys/class/video4linux/video31/name
+
+
 ls /sys/class/video4linux/video*/name
 
 
