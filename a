@@ -1,3 +1,20 @@
+sudo apt update
+sudo apt install -y pipx espeak-ng v4l-utils
+
+pipx install uv
+
+~/.local/bin/uv python install 3.12
+
+~/.local/bin/uv venv --python 3.12 venv
+source venv/bin/activate
+
+python --version
+
+
+
+
+
+
 admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ls /sys/class/video4linux/video*/name
 /sys/class/video4linux/video0/name   /sys/class/video4linux/video18/name
 /sys/class/video4linux/video10/name  /sys/class/video4linux/video19/name
