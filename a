@@ -1,3 +1,12 @@
+cd lsp_project
+
+ls -lah
+
+find . -maxdepth 3 -type f | head -60
+
+
+
+
 cd ~/Documents/"proyecto PB1"/PDBI_G5
 
 git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
