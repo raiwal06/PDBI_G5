@@ -1,3 +1,55 @@
+(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ 
+python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'cv2'
+(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ find models models_frase2 -maxdepth 1 -type f -printf '%p %k KB\n'
+v4l2-ctl --list-devices
+models/classes.json 4 KB
+models/lsp_lstm_best.pt 372 KB
+models_frase2/classes.json 4 KB
+models_frase2/lsp_lstm_best.pt 372 KB
+bcm2835-codec-decode (platform:bcm2835-codec):
+	/dev/video10
+	/dev/video11
+	/dev/video12
+	/dev/video18
+	/dev/video31
+
+bcm2835-isp (platform:bcm2835-isp):
+	/dev/video13
+	/dev/video14
+	/dev/video15
+	/dev/video16
+	/dev/video20
+	/dev/video21
+	/dev/video22
+	/dev/video23
+	/dev/media0
+	/dev/media1
+
+rpi-hevc-dec (platform:rpi-hevc-dec):
+	/dev/video19
+	/dev/media2
+
+Logitech Webcam C925e (usb-0000:01:00.0-1.2):
+	/dev/video0
+	/dev/video1
+	/dev/media4
+
+bcm2835-codec (vchiq:bcm2835-codec):
+	/dev/media3
+
+
+
+
+
+
+
+
+
+
+
 sudo apt update
 sudo apt install -y pipx espeak-ng v4l-utils
 
