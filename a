@@ -69,3 +69,6 @@ bash EDITH_2H/iniciar.sh compilar
 
 
 bash EDITH_2H/iniciar.sh
+
+
+curl http://127.0.0.1:8080/health
