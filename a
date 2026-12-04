@@ -2,6 +2,9 @@ cd ~/Documents/"proyecto PB1"/PDBI_G5
 
 git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
 
+cd LSP_descarga
+git sparse-checkout set lsp_project
+
 
 
 
