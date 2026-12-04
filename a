@@ -11,8 +11,8 @@ source venv/bin/activate
 python --version
 
 python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
-
-
+find models models_frase2 -maxdepth 1 -type f -printf '%p %k KB\n'
+v4l2-ctl --list-devices
 
 
 admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ls /sys/class/video4linux/video*/name
