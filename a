@@ -1,3 +1,18 @@
+cd ~/Documents/"proyecto PB1"/PDBI_G5
+
+git clone --depth 1 --filter=blob:none --sparse https://github.com/raiwal06/PDBI_G5.git LSP_descarga
+
+
+
+
+
+
+
+
+
+
+
+
 wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
 admin@Admin:~ $ wget -O /tmp/EDITH_2H.zip https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
 --2026-12-03 18:39:41--  https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_2H.zip
