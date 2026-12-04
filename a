@@ -4,7 +4,10 @@ ls -lah
 
 find . -maxdepth 3 -type f | head -60
 
+python3 --version
+uname -m
 
+ls /sys/class/video4linux/video*/name
 
 
 cd ~/Documents/"proyecto PB1"/PDBI_G5
