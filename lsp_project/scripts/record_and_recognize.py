@@ -33,6 +33,8 @@ N_FEATURES = 162
 UPPER_BODY_IDX = [0, 11, 12, 13, 14, 15, 16, 23, 24]
 CONF_THRESHOLD = 0.88
 FLASH_SECONDS = 0.7
+PROCESS_EVERY_N = 2  # procesar 1 de cada N frames con MediaPipe (subir si la Raspberry va lenta)
+CAMERA_INDEX = 2  # Logitech C925e: índice 2 en la laptop, probablemente 0 en la Raspberry
 
 device = torch.device("cpu")
 
@@ -164,19 +166,24 @@ def compose_sentence_frase2(glosas):
     return " ".join(FRASE2_TEXT.get(w, w) for w in glosas)
 
 
+# rutas relativas a dónde vive este script (scripts/.. = raíz de lsp_project),
+# así funciona igual sin importar en qué carpeta/máquina esté el proyecto
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
+
 # modos disponibles: cada uno con su propia carpeta de modelo, clases a
 # ignorar como "palabra" y función para armar la frase final
 MODES = {
     1: {
         "label": "FRASE 1",
-        "models_dir": "/home/marco/lsp_project/models",
+        "models_dir": os.path.join(PROJECT_DIR, "models"),
         "non_words": {"pausa"},
         "compose": compose_sentence_frase1,
         "hint": "ej: desde ayer tengo dolor de cabeza",
     },
     2: {
         "label": "FRASE 2",
-        "models_dir": "/home/marco/lsp_project/models_frase2",
+        "models_dir": os.path.join(PROJECT_DIR, "models_frase2"),
         "non_words": set(),
         "compose": compose_sentence_frase2,
         "hint": "ej: me siento muy cansado y no puedo dormir",
@@ -217,11 +224,11 @@ def main():
     for mid, (_, classes) in models.items():
         print(f"[{MODES[mid]['label']}] clases:", classes)
 
-    cap = cv2.VideoCapture(2)  # Logitech C925e (USB) - misma cámara usada para grabar el dataset
+    cap = cv2.VideoCapture(CAMERA_INDEX)  # Logitech C925e (USB) - misma cámara usada para grabar el dataset
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
     if not cap.isOpened():
-        print("No se pudo abrir la cámara /dev/video2 (Logitech). Prueba con 0 si la desconectaste.")
+        print(f"No se pudo abrir la cámara en el índice {CAMERA_INDEX}. Revisa CAMERA_INDEX al inicio del script.")
         return
 
     PANEL_WIDTH = 330
@@ -317,6 +324,9 @@ def main():
     cv2.waitKey(200)
     cv2.setMouseCallback(WINDOW_NAME, on_mouse)
 
+    frame_count = 0
+    last_results = None
+
     with mp_holistic.Holistic(
         min_detection_confidence=0.5, min_tracking_confidence=0.5
     ) as holistic:
@@ -328,25 +338,32 @@ def main():
             # sin reescalar ni bajar la complejidad del modelo de pose: tiene que
             # coincidir exactamente con cómo extract_keypoints.py generó el dataset
             # (resolución completa, model_complexity por defecto), si no los keypoints
-            # salen sistemáticamente distintos y el modelo queda "seguro" pero mal
+            # salen sistemáticamente distintos y el modelo queda "seguro" pero mal.
+            #
+            # en vez de eso, en máquinas lentas (Raspberry) procesamos solo 1 de
+            # cada PROCESS_EVERY_N frames capturados; los demás se muestran tal
+            # cual, sin pasar por MediaPipe, para no perder fluidez de video.
+            frame_count += 1
+            if frame_count % PROCESS_EVERY_N == 0:
+                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                results = holistic.process(rgb)
+                last_results = results
+                vec = extract_landmarks(results)
 
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            results = holistic.process(rgb)
-            vec = extract_landmarks(results)
+                model, classes = models[state["mode"]]
+                state["live_window"].append(vec)
+                if len(state["live_window"]) == SEQ_LEN:
+                    state["live_label"], state["live_conf"] = classify(list(state["live_window"]), model, classes)
 
-            model, classes = models[state["mode"]]
-            state["live_window"].append(vec)
-            if len(state["live_window"]) == SEQ_LEN:
-                state["live_label"], state["live_conf"] = classify(list(state["live_window"]), model, classes)
-
-            mp_drawing.draw_landmarks(
-                frame, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
-                landmark_drawing_spec=mp_styles.get_default_hand_landmarks_style(),
-            )
-            mp_drawing.draw_landmarks(
-                frame, results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
-                landmark_drawing_spec=mp_styles.get_default_hand_landmarks_style(),
-            )
+            if last_results is not None:
+                mp_drawing.draw_landmarks(
+                    frame, last_results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
+                    landmark_drawing_spec=mp_styles.get_default_hand_landmarks_style(),
+                )
+                mp_drawing.draw_landmarks(
+                    frame, last_results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
+                    landmark_drawing_spec=mp_styles.get_default_hand_landmarks_style(),
+                )
 
             display_frame = cv2.flip(frame, 1)
 
