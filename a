@@ -1,3 +1,74 @@
+venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ ~/.local/bin/uv pip install \
+  "numpy<2" \
+  "opencv-contrib-python==4.11.0.86" \
+  "mediapipe==0.10.18" \
+  "torch==2.8.0" \
+  "scikit-learn" \
+  "pyttsx3"
+
+python -c "import cv2, torch, mediapipe as mp, pyttsx3; print('OpenCV:', cv2.__version__); print('PyTorch:', torch.__version__); print('MediaPipe:', mp.__version__); print('Holistic:', hasattr(mp.solutions, 'holistic'))"
+Using Python 3.12.16 environment at: venv
+Resolved 42 packages in 2.58s
+Prepared 42 packages in 53.74s
+Installed 42 packages in 10.30s
+ + absl-py==2.5.1
+ + attrs==26.1.0
+ + cffi==2.1.1
+ + cloudpickle==3.1.3
+ + contourpy==1.3.3
+ + cycler==0.12.1
+ + filelock==4.3.2
+ + flatbuffers==25.12.19
+ + fonttools==4.69.1
+ + fsspec==2026.9.0
+ + jax==0.7.1
+ + jaxlib==0.7.1
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mediapipe==0.10.18
+ + ml-dtypes==0.5.4
+ + mpmath==1.3.0
+ + narwhals==2.30.0
+ + networkx==3.7
+ + numpy==1.26.4
+ + opencv-contrib-python==4.11.0.86
+ + opt-einsum==3.4.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + protobuf==4.25.9
+ + pycparser==3.12
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + pyttsx3==2.99
+ + scikit-learn==1.9.1
+ + scipy==1.17.1
+ + sentencepiece==0.2.3
+ + setuptools==84.2.1
+ + sounddevice==0.5.6
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + torch==2.8.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+Matplotlib is building the font cache; this may take a moment.
+OpenCV: 4.11.0
+PyTorch: 2.8.0+cpu
+MediaPipe: 0.10.18
+Holistic: True
+(venv) admin@Admin:~/Documents/proyecto PB1/PDBI_G5/LSP_descarga/lsp_project $ 
+
+
+
+
+
+
+
+
+
+
 ~/.local/bin/uv pip install \
   "numpy<2" \
   "opencv-contrib-python==4.11.0.86" \
