@@ -1,3 +1,12 @@
+Como ya estás en la carpeta correcta, copia y pega:
+sudo nmcli connection up EDITH_AP
+
+
+Después ejecuta:
+bash EDITH_v3/edith.sh normal --hilos 4
+
+
+
 # Entrar al proyecto
 cd ~/Documents/"proyecto PB1"/PDBI_G5/voz-local
 
