@@ -1,5 +1,91 @@
-cd ~/Documents/"proyecto PB1"/PDBI_G5/LSP_descarga/lsp_project
-source venv/bin/activate
-python -m py_compile scripts/record_and_recognize.py
-python scripts/record_and_recognize.py
+
+# ==================================================
+# EDITH - RASPBERRY PI 4B - WHISPER TINY 2 HILOS
+# ==================================================
+
+# 1. ACTIVAR HOTSPOT EDITH_LOCAL
+sudo nmcli connection up EDITH_AP
+
+# 2. ENTRAR A LA CARPETA DEL PROYECTO
+cd ~/Documents/"proyecto PB1"/PDBI_G5/voz-local
+
+# 3. INICIAR WHISPER OPTIMIZADO (2 HILOS)
+bash EDITH_2H/iniciar.sh
+
+
+# ==================================================
+# COMANDOS ADICIONALES
+# Ejecutar por separado cuando se necesiten.
+# Quitar el # inicial para utilizarlos.
+# ==================================================
+
+# VERIFICAR HOTSPOT ACTIVO
+# nmcli connection show --active
+
+# VERIFICAR IP DE RASPBERRY
+# ip -4 addr show wlan0
+
+# VERIFICAR WHISPER (EN OTRA TERMINAL)
+# curl http://127.0.0.1:8080/health
+
+# VERIFICAR CONEXION MEDIANTE EL HOTSPOT
+# curl http://10.42.0.1:8080/health
+
+# VERIFICAR SI EL PUERTO 8080 ESTA OCUPADO
+# sudo ss -ltnp | grep ':8080'
+
+# VOLVER A COMPILAR EDITH_2H SI ES NECESARIO
+# bash EDITH_2H/iniciar.sh compilar
+
+# COMPARAR WHISPER ORIGINAL VS EDITH_2H
+# (con el servidor detenido)
+# bash EDITH_2H/iniciar.sh --comparar
+
+# INICIAR WHISPER ORIGINAL (RESPALDO)
+# (con EDITH_2H detenido)
+# bash scripts/run_pi.sh
+
+# DETENER WHISPER
+# Presionar Ctrl+C en la terminal del servidor
+
+# DESACTIVAR HOTSPOT
+# sudo nmcli connection down EDITH_AP
+
+# ==================================================
+# MODELO DE LENGUA DE SEÑAS - LSP
+# Utilizar en otra terminal, cuando esté validado
+# ==================================================
+
+# cd ~/Documents/"proyecto PB1"/PDBI_G5/LSP_descarga/lsp_project
+# source venv/bin/activate
+# python scripts/record_and_recognize.py
+
+# SALIR DEL ENTORNO VIRTUAL LSP
+# deactivate
+
+# ==================================================
+# MANTENIMIENTO DE RASPBERRY
+# ==================================================
+
+# REVISAR TEMPERATURA
+# vcgencmd measure_temp
+
+# REVISAR LIMITACIONES DE ALIMENTACION
+# vcgencmd get_throttled
+
+# VER USO DE CPU Y RAM
+# htop
+
+# VER RAM DISPONIBLE
+# free -h
+
+# VER ALMACENAMIENTO
+# df -h
+
+# REINICIAR RASPBERRY
+# sudo reboot
+
+# APAGAR RASPBERRY
+# sudo shutdown -h now
+
 
