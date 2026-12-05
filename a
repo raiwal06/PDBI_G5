@@ -1,3 +1,38 @@
+# ACTIVAR HOTSPOT AUTOMATICAMENTE
+sudo nmcli connection modify EDITH_AP connection.autoconnect yes
+sudo nmcli connection modify EDITH_AP connection.autoconnect-priority 100
+
+# CREAR SERVICIO EDITH V3
+sudo tee /etc/systemd/system/edith.service > /dev/null <<'EOF'
+[Unit]
+Description=EDITH V3 Whisper Tiny Rapido 4 Hilos
+Requires=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+Type=simple
+User=admin
+ExecStartPre=+/usr/bin/nmcli -w 30 connection up EDITH_AP
+ExecStart=/bin/bash -c 'cd "/home/admin/Documents/proyecto PB1/PDBI_G5/voz-local" && exec /bin/bash EDITH_v3/edith.sh'
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# HABILITAR E INICIAR EDITH
+sudo systemctl daemon-reload
+sudo systemctl enable edith.service
+sudo systemctl start edith.service
+
+# VERIFICAR ESTADO
+sudo systemctl status edith.service --no-pager
+
+
+
+
+
 Como ya estás en la carpeta correcta, copia y pega:
 sudo nmcli connection up EDITH_AP
 
