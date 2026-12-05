@@ -1,3 +1,30 @@
+# Entrar al proyecto
+cd ~/Documents/"proyecto PB1"/PDBI_G5/voz-local
+
+# Descargar EDITH v3 desde GitHub
+wget -O /tmp/EDITH_v3.zip \
+https://raw.githubusercontent.com/raiwal06/PDBI_G5/main/EDITH_v3.zip
+
+# Verificar ZIP
+unzip -t /tmp/EDITH_v3.zip
+
+# Descomprimir sin sobrescribir archivos anteriores
+unzip -n /tmp/EDITH_v3.zip
+
+# Compilar el nuevo motor
+bash EDITH_v3/edith.sh compilar
+
+
+
+
+
+
+
+
+
+
+
+
 
 # ==================================================
 # EDITH - RASPBERRY PI 4B - WHISPER TINY 2 HILOS
